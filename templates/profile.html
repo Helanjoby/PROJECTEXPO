@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile | Smart Jobs</title>
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        /* ------------------------------------------------------------------- */
+        /* STICKY FOOTER & PAGE LAYOUT CSS */
+        /* ------------------------------------------------------------------- */
+        /* --- Add/Restore Standard Navbar List Styles --- */
+
+/* Ensures the list items display horizontally and look nice */
+.navbar nav ul {
+    list-style: none; /* Removes bullets */
+    padding: 0;
+    margin: 0;
+    display: flex; /* Makes the list items line up horizontally */
+}
+
+/* Styles the individual links */
+.navbar nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 10px 15px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+/* Highlights the active page */
+.navbar nav ul li a.active {
+    background: #8f94fb; /* Lighter shade of primary color */
+    border-radius: 4px;
+}
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .profile-page-wrapper {
+            flex-grow: 1;
+            padding-top: 120px; /* Space for fixed navbar */
+            padding-bottom: 4rem;
+            min-width: 100%;
+        }
+        
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 2rem;
+            background: #4e54c8;
+            color: #fff;
+            box-sizing: border-box;
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* PROFILE PAGE STYLES */
+        /* ------------------------------------------------------------------- */
+        
+        .profile-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-header h1 {
+            color: #4e54c8;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .profile-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .profile-card h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-group {
+            margin-bottom: 1rem;
+        }
+
+        .info-group label {
+            font-weight: bold;
+            color: #4e54c8;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-group p {
+            margin: 0;
+            color: #333;
+        }
+        
+        /* Skills Tags */
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills-list li {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4e54c8;
+            font-size: 0.9rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0 0.5rem 0.5rem 0;
+            font-weight: 500;
+        }
+
+        .btn-edit {
+            display: inline-block;
+            background: #8f94fb;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+        .btn-edit:hover {
+            background: #7378d3;
+        }
+        
+    </style>
+
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="icon.jpg" alt="Job Search Logo" class="logo-icon">
+            SmartJobs
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li> 
+                <li><a href="internships.html">Internships</a></li> 
+                <li class="active"><a href="profile.html">Profile</a></li> 
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="profile-page-wrapper">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>Jane Doe</h1>
+                <p>Frontend Developer | 5 Years Experience</p>
+                <a href="#" class="btn-edit">Edit Profile</a>
+            </div>
+
+            <div class="profile-sections">
+                <div class="profile-card">
+                    <h2>Basic Information</h2>
+                    <div class="info-group">
+                        <label>Email</label>
+                        <p>jane.doe@example.com</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Location</label>
+                        <p>Bangalore, India</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Current Role</label>
+                        <p>Senior Developer at InnovateTech</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h2>Skills & Expertise</h2>
+                    <div class="info-group">
+                        <label>Technical Skills</label>
+                        <ul class="skills-list">
+                            <li>React</li>
+                            <li>JavaScript (ES6+)</li>
+                            <li>Node.js</li>
+                            <li>GraphQL</li>
+                            <li>HTML/CSS</li>
+                            <li>AWS</li>
+                        </ul>
+                    </div>
+                    <div class="info-group" style="margin-top: 2rem;">
+                        <label>Career Interest</label>
+                        <p>Full-Time Software Development (Remote/Hybrid)</p>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h2>Documents</h2>
+                    <div class="info-group">
+                        <label>Latest Resume</label>
+                        <p>Jane_Doe_Resume_2025.pdf</p>
+                        <a href="#" style="color: #4e54c8; font-size: 0.9rem;">Update Resume</a>
+                    </div>
+                    <div class="info-group" style="margin-top: 1.5rem;">
+                        <label>Portfolio Link</label>
+                        <p>https://jane.portfolio.com</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h2>Application History</h2>
+                    <div class="info-group">
+                        <label>Last Applied</label>
+                        <p>Data Scientist - 2 weeks ago</p>
+                    </div>
+                    <div class="info-group">
+                        <label>Notifications</label>
+                        <p>Email alerts are ON.</p>
+                        <a href="#" style="color: #4e54c8; font-size: 0.9rem;">Change Settings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2025 Smart Job & Internship Platform | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

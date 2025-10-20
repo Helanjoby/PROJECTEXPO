@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Smart Job & Internship Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    </head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="icon.jpg" alt="Job Search Logo" class="logo-icon">
+            SmartJobs
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li> 
+                <li><a href="internships.html">Internships</a></li> 
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-content-wrapper">
+        
+        <section class="hero" id="hero">
+            <h1>Welcome to Smart Job & Internship Platform 👩‍💻</h1>
+            <p>Get personalized job and internship recommendations tailored just for you.</p>
+            
+            <div class="hero-buttons">
+                <a href="jobs.html" class="btn hero-btn">Jobs</a>
+                
+                <a href="internships.html" class="btn hero-btn secondary-btn">Internships</a>
+            </div>
+        </section>
+
+        <section class="search-section" id="search">
+            <h2>Find Your Dream Opportunity</h2>
+            <form class="search-bar">
+                <input type="text" placeholder="Search jobs or internships..." />
+                <select>
+                    <option>All Categories</option>
+                    <option>Software Development</option>
+                    <option>Data Science</option>
+                    <option>Web Development</option>
+                    <option>Marketing</option>
+                </select>
+                <select>
+                    <option>Location</option>
+                    <option>Remote</option>
+                    <option>Bangalore</option>
+                    <option>Hyderabad</option>
+                    <option>Delhi</option>
+                </select>
+                <button type="submit" class="btn">Search</button>
+            </form>
+        </section>
+        
+        <footer class="footer-in-wrapper">
+            <p>&copy; 2025 Smart Job & Internship Platform | All Rights Reserved</p>
+        </footer>
+    </div>
+
+</body>
+</html>

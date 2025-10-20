@@ -1,0 +1,287 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+  
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  }
+  
+  .login-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .login-container h2 {
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+  
+  .input-group {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  
+  .input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  
+  .input-group input:focus {
+    border-color: #4e54c8;
+    outline: none;
+  }
+  
+  .btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #4e54c8;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+  
+  .btn:hover {
+    background: #3d41a0;
+  }
+  
+  .extra-links {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .extra-links a {
+    color: #4e54c8;
+    text-decoration: none;
+  }
+  
+  .extra-links a:hover {
+    text-decoration: underline;
+  }
+/* Navbar */
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1px;
+    background: #4e54c8;
+    color: #fff;
+    z-index: 1000;
+  }
+  
+  .navbar .logo {
+    /* NEW: Use flexbox to align the icon and text */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Spacing between icon and text */
+    
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  /* NEW: Style for the logo image */
+  .navbar .logo-icon {
+      height: 80px; /* Set a fixed height for the icon */
+      width: auto;
+      /* You might need filter: invert(100%); if the logo is black and needs to be white */
+  }
+  
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+  }
+  
+  .navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  
+  .navbar ul li a:hover,
+  .navbar ul li a.active {
+    text-decoration: underline;
+  }
+  
+  /* Body */
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    scroll-behavior: smooth;
+  }
+  
+  /* NEW CONTAINER: This controls the full-screen, stacked layout */
+  .main-content-wrapper {
+    min-height: 100vh; 
+    padding-top: 80px; /* Offset to prevent overlap from fixed navbar */
+    
+    display: flex;
+    flex-direction: column; /* Stacks children vertically */
+    justify-content: center; /* Center content vertically */
+    align-items: center; /* Center content horizontally */
+    width: 100%;
+    
+    background: linear-gradient(135deg, #8f94fb, #4e54c8);
+    color: #fff;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  
+ /* ... (Keep all existing Navbar, Body, and main-content-wrapper styles) ... */
+
+/* Hero Section */
+.hero {
+    /* ... existing styles ... */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* NEW: Container for the two side-by-side buttons */
+  .hero-buttons {
+      display: flex;
+      gap: 1.5rem; /* Space between the two buttons */
+      margin-bottom: 2rem; /* Add some space below the buttons */
+  }
+  
+  /* Primary Button Style (Jobs) */
+  .hero-btn {
+    /* This style is applied to BOTH buttons */
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s, border-color 0.3s;
+    
+    /* Primary style: White background, purple text */
+    background: #fff;
+    color: #4e54c8;
+    border: 2px solid #fff; 
+  }
+  
+  .hero-btn:hover {
+    background: #ddd;
+    color: #333;
+  }
+  
+  /* Secondary Button Style (Internships) */
+  .hero-btn.secondary-btn {
+      /* Secondary style: Purple border, transparent background, white text */
+      background: transparent;
+      color: #fff;
+      border: 2px solid #fff; /* White border to stand out */
+  }
+  
+  .hero-btn.secondary-btn:hover {
+      /* On hover, fill the background with white */
+      background: #fff;
+      color: #4e54c8; /* Change text to purple */
+      border-color: #fff;
+  }
+  
+  
+  /* ... (Keep all existing Search Section and Footer styles) ... */
+  
+  /* Search Section */
+  .search-section {
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    box-sizing: border-box;
+  }
+  
+  .search-section h2 {
+    margin-bottom: 2rem;
+    color: #fff;
+    font-size: 2rem;
+  }
+  
+  .search-bar {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .search-bar input,
+  .search-bar select {
+    padding: 0.75rem;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  .search-bar button {
+    padding: 0.75rem 1.5rem;
+    width: 150px;
+    border: none;
+    border-radius: 8px;
+    background: #4e54c8;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .search-bar button:hover {
+    background: #3d41a0;
+  }
+  
+  /* Footer inside the full-screen wrapper */
+  .footer-in-wrapper {
+    /* Pushes the footer to the bottom of the flex container */
+    margin-top: auto; 
+    
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+    color: #fff;
+  }

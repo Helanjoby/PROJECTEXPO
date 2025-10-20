@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship Listings | Smart Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        /* ------------------------------------------------------------------- */
+        /* ESSENTIAL GLOBAL AND LAYOUT STYLES (REQUIRED FOR CORRECT STRUCTURE) */
+        /* ------------------------------------------------------------------- */
+        
+        /* Global Body/Layout Fixes (Critical for Footer) */
+        body {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensures full height */
+            padding-top: 60px; /* Space for fixed navbar */
+        }
+        .content-wrapper {
+            flex-grow: 1; /* Pushes footer down */
+            width: 100%;
+        }
+        .footer {
+            margin-top: auto; /* CRITICAL: Pushes footer to bottom */
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+            background: #4e54c8;
+            color: #fff;
+            box-sizing: border-box;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4e54c8;
+            padding: 10px 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        /* Two-Column Layout for Jobs Page */
+        .main-content-area {
+            display: flex; /* Enables flexible layout */
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            gap: 30px; 
+        }
+
+        /* Filter Sidebar Styling */
+        .job-filter-sidebar {
+            flex-shrink: 0; 
+            width: 250px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            height: fit-content; 
+        }
+        .job-filter-sidebar h3 {
+            color: #4e54c8;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .job-filter-sidebar label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        .filter-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn-filter {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background: #4e54c8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-filter:hover { background: #3d41a0; }
+
+        /* Job Listings Styling */
+        .job-listings-section {
+            flex-grow: 1; 
+        }
+        .job-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #4e54c8;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .job-header h3 { margin: 0; color: #333; }
+        .job-type {
+            background: #8f94fb;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .company-info { color: #666; margin-top: 0; margin-bottom: 10px; }
+        .description { color: #555; line-height: 1.5; }
+        .btn-apply {
+            display: inline-block;
+            background: #4e54c8;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-apply:hover { background: #3d41a0; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">SmartJobs</div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li class="active"><a href="internships.html">Internships</a></li> 
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content-wrapper"> 
+        
+        <div class="main-content-area">
+            
+            <aside class="job-filter-sidebar">
+                <h3>Filter Internships</h3>
+                
+                <form action="/search" method="GET">
+                    
+                    <label for="category-select">Category</label>
+                    <select id="category-select" name="category" class="filter-select">
+                        <option value="All">All Categories</option>
+                        <option value="Software Development">Software Development</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                    
+                    <label for="location-select">Location</label>
+                    <select id="location-select" name="location" class="filter-select">
+                        <option value="All">All Locations</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Delhi">Delhi</option>
+                    </select>
+                    
+                    <button type="submit" class="btn-filter">Apply Filters</button>
+                </form>
+            </aside>
+
+            <div class="job-listings-section">
+                
+                <h2>{{ job_type }} Listings ({{ jobs|length }})</h2>
+
+                {% for job in jobs %}
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3>{{ job.title }}</h3>
+                        <span class="job-type">{{ job.type }}</span>
+                    </div>
+                    <p class="company-info">
+                        {{ job.company }} | {{ job.location }}
+                    </p>
+                    <p class="description">
+                        {{ job.description }}
+                    </p>
+                    <div class="apply-group">
+                        <a href="#" class="btn-apply">Apply Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not jobs %}
+                <p style="text-align: center; padding: 50px; color: #666;">No {{ job_type }} found at this time.</p>
+                {% endif %}
+            </div>
+
+        </div>
+    </div> 
+
+    <footer class="footer">
+        <p>&copy; 2025 Smart Job & Internship Platform | All Rights Reserved</p>
+    </footer>
+</body>
+</html>
